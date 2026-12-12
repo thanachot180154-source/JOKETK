@@ -93,49 +93,8 @@ async function playNext(){
  await update(ref(db,`rooms/${currentRoom}`),{nowPlaying:{videoId:t.videoId,title:t.title,artist:t.artist}});
  if(player?.loadVideoById)player.loadVideoById(t.videoId);
 }
-
-window.onYouTubeIframeAPIReady = () => {
-  player = new YT.Player("player", {
-    width: "100%",
-    height: "100%",
-    videoId: "",
-    playerVars: {
-      autoplay: 0,
-      controls: 1,
-      rel: 0,
-      playsinline: 1
-    },
-    events: {
-      onReady: async () => {
-        if (!currentRoom || !db) return;
-
-        const snap = await get(
-          ref(db, `rooms/${currentRoom}/nowPlaying`)
-        );
-
-        const song = snap.val();
-
-        if (song && song.videoId) {
-          $("nowTitle").textContent = song.title || "กำลังเล่น";
-          player.cueVideoById(song.videoId);
-        }
-      },
-      onStateChange: 
-/* YouTube Player 16:9 Responsive *
-#player {
-  width: 100% !important;
-  aspect-ratio: 16 / 9;
-  height: auto !important;
-  overflow: hidden;
-  border-radius: 14px;
-}
-
-#player iframe { 
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
-  border: 0;
-}
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player("player",{videoId:"",playerVars:{autoplay:0,controls:1,rel:0},events:{onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)playNext();}}});};
 if(roomFromUrl){
-  // โค้ดเดิมของคุณ
+ if(ready){ensureUser().then(()=>get(ref(db,`rooms/${roomFromUrl}`))).then(s=>{if(!s.exists()){show("guest");$("guestRoom").textContent=roomFromUrl;notify("ไม่พบห้องนี้");return;}show("guest");$("guestRoom").textContent=roomFromUrl;listen(roomFromUrl);}).catch(e=>{show("guest");$("guestRoom").textContent=roomFromUrl;notify("เชื่อมต่อไม่ได้: "+e.message);});}
+ else {show("guest");$("guestRoom").textContent=roomFromUrl;}
 }else show("setup");
