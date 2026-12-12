@@ -96,8 +96,8 @@ async function playNext(){
 
 window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player("player", {
-    height: "390",
-    width: "640",
+    width: "100%",
+    height: "100%",
     videoId: "",
     playerVars: {
       autoplay: 0,
@@ -130,7 +130,6 @@ window.onYouTubeIframeAPIReady = () => {
       }
     }
   });
-};
 };
 if(roomFromUrl){
  if(ready){ensureUser().then(()=>get(ref(db,`rooms/${roomFromUrl}`))).then(s=>{if(!s.exists()){show("guest");$("guestRoom").textContent=roomFromUrl;notify("ไม่พบห้องนี้");return;}show("guest");$("guestRoom").textContent=roomFromUrl;listen(roomFromUrl);}).catch(e=>{show("guest");$("guestRoom").textContent=roomFromUrl;notify("เชื่อมต่อไม่ได้: "+e.message);});}
