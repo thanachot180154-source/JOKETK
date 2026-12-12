@@ -136,3 +136,19 @@ if(roomFromUrl){
  if(ready){ensureUser().then(()=>get(ref(db,`rooms/${roomFromUrl}`))).then(s=>{if(!s.exists()){show("guest");$("guestRoom").textContent=roomFromUrl;notify("ไม่พบห้องนี้");return;}show("guest");$("guestRoom").textContent=roomFromUrl;listen(roomFromUrl);}).catch(e=>{show("guest");$("guestRoom").textContent=roomFromUrl;notify("เชื่อมต่อไม่ได้: "+e.message);});}
  else {show("guest");$("guestRoom").textContent=roomFromUrl;}
 }else show("setup");
+
+/* YouTube Player 16:9 Responsive */
+#player {
+  width: 100% !important;
+  aspect-ratio: 16 / 9;
+  height: auto !important;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+#player iframe {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  border: 0;
+}
